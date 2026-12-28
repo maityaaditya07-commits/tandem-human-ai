@@ -1,0 +1,302 @@
+{
+ "facts": [
+  {
+   "id": "H1",
+   "wording": "By 1500, printing had been tried in more than 200 European towns, though many of those presses did not last.",
+   "source": "Dondi, Printing R-Evolution and Society (2020), p. 24",
+   "url": "https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-333-5/978-88-6969-333-5-ch-03_TThfgkW.pdf",
+   "second_url": "https://blog.nationalmuseum.ch/en/2017/05/book-printing-in-europe-3/",
+   "found": {
+    "opened_source": true,
+    "verdict": "confirmed"
+   },
+   "refutation": {
+    "survives": true,
+    "reason": "I could not refute this. The cited excerpt is on p. 24 of Dondi's PDF (261 places), and Leu's Swiss National Museum page also gives 261 locations. For a different source I opened Princeton's exhibition epilogue: it says shops were set up in about 240 additional towns after 1470, and that many were short-lived, some printing only one edition. Leu supports the second half too: 75 cities were printing in 1500, against 261 for the whole century. The lowest count I found was Dittmar's 205, which covers only cities in a population database. I found no count below 200. Both cited links opened. I could not open Britannica or the matching Oxford page."
+   },
+   "caveat": "Do not write that 200 towns 'had a press in 1500'. Leu says only 75 cities were printing in 1500 itself, because many shops closed quickly. 'About 250' is not safe either, since counts run from 205 to 282. For a single figure, say that a 2020 Oxford-led study counts 261 places. The two 261 counts probably share the British Library's ISTC data, so they are not fully independent. I could not open Britannica or the ISTC site here, and found no British Library page stating a town total. The Atlas has moved from Iowa to atlas.folger.edu."
+  },
+  {
+   "id": "H2",
+   "wording": "Estimates differ: Febvre and Martin said about 20 million printed books before 1500; Buringh and van Zanden estimated about 12.6 million.",
+   "source": "Buringh & van Zanden (2009), Table 2; Febvre & Martin, The Coming of the Book",
+   "url": "https://newlearningonline.com/literacies/chapter-1/febvre-and-martin-on-the-coming-of-the-book",
+   "second_url": "https://web.archive.org/web/20081206075256/http://www.iisg.nl/bibliometrics/books500-1800.pdf",
+   "found": {
+    "opened_source": true,
+    "verdict": "confirmed"
+   },
+   "refutation": {
+    "survives": false,
+    "reason": "The numbers are right, but the wording leaves out the word 'printed', and that matters. Buringh and van Zanden count manuscripts separately: their Table 1 gives about 5.0 million manuscripts for the 1400s alone, so 12.6 million is not their figure for all books. Their Table 2 total for 1454-1500 is 12,589 thousand printed books, and note 13 on p. 11 rounds it to 12.6 million. As a cross-check on the published article, I added up Our World in Data's copy of its table and got 12.587 million. The Febvre and Martin excerpt says about 20 million were printed before 1500, assuming print runs of about 500. Both figures are estimates, so 'estimated' is safer than 'calculated'. Both links opened, but the archived PDF also returned a 503 error once, so it may fail for some readers."
+   },
+   "caveat": "The excerpt is the Table 2 total for 1454-1500, in thousands of books. None of these figures is a count. Each multiplies editions by a guessed print run, and lost editions would push totals up; Buringh and van Zanden call their own figures low. I read the authors' PDF, archived in 2008, not the paywalled journal version; an LSE working paper citing p. 417 of the published article gives more than 12 million, which fits. An older figure of about 8 million (Michael Clapham, repeated by Eisenstein) turned up only in search snippets, so do not call 12.6 to 20 million the full range. For a quotable line on uncertainty, Dondi p. 24 (CC BY) says 'it is instead very difficult to establish the size and range of the production'.",
+   "rejected_wording": "Estimates differ: Febvre and Martin said about 20 million books by 1500; Buringh and van Zanden calculated about 12.6 million.",
+   "recheck": {
+    "excerpt": "Table 2 total for 1454-1500: \"12,589\" (thousand printed books); \"about 20 million books were printed before 1500\"",
+    "read_at": "pdf of Buringh & van Zanden; Febvre & Martin excerpt"
+   }
+  },
+  {
+   "id": "H3",
+   "wording": "By the late 1400s Venice, a major trading city, was one of Europe's leading printing centres.",
+   "source": "Dondi, Printing R-Evolution and Society (2020), p. 31",
+   "url": "https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-333-5/978-88-6969-333-5-ch-03_TThfgkW.pdf",
+   "second_url": "https://dpul.princeton.edu/gutenberg/feature/beyond-mainz-the-diaspora-of-printing-shops",
+   "found": {
+    "opened_source": true,
+    "verdict": "confirmed"
+   },
+   "refutation": {
+    "survives": true,
+    "reason": "I could not refute this, and the wording is cautious. The cited excerpt is on p. 31 of Dondi's PDF. Independent support: Leu says one-seventh of all 15th-century printed editions came from Venice alone, and in part 2 of his series calls it the leading commercial city of the time. Princeton describes it as a major mercantile centre that led European publishing by the mid-1470s, and says Venice and Paris came to lead the trade. Keep 'one of', because Paris was a close rival late in the century. Both cited links opened, although Princeton's site failed a certificate check in my command-line tool and loaded normally through a web fetch."
+   },
+   "caveat": "Keep 'one of the leading'. Venice comes first over the whole period to 1500, but the Atlas of Early Printing data, by my count, show more Paris than Venice editions for 1490-1500 (2,336 against 2,044), and many of those dates are estimates. Printing reached Venice only in 1469, so it was not an early starter."
+  },
+  {
+   "id": "H4",
+   "wording": "Dittmar (2011) found that cities with presses by 1500 grew faster over 1500-1600 than similar cities without them.",
+   "source": "Dittmar, Quarterly Journal of Economics (2011)",
+   "url": "https://researchonline.lse.ac.uk/id/eprint/53580/",
+   "second_url": "https://people.bu.edu/chamley/764-23/Dittmar.pdf",
+   "found": {
+    "opened_source": true,
+    "verdict": "confirmed"
+   },
+   "refutation": {
+    "survives": true,
+    "reason": "I could not refute this. It matches the abstract on the LSE page, where the excerpt appears word for word, and the full article hosted at Boston University, whose conclusion gives a gap of 20 to 78 percentage points. The wording credits the finding to Dittmar and does not claim more cause than he does. Three limits to remember: growth means population growth, the effect came mainly from port cities, and this is one study's statistical estimate. I found no published replication that overturns it, only a blog discussion. His VoxEU summary returned a 403 error, so I did not read it. This result is about an effect of printing, so it should not be offered as a reason why printing spread."
+   },
+   "caveat": "The growth result is an effect of printing, not a reason it spread, so it does not answer the essay question. The Mainz result does; for that, use: Dittmar (2011) found that cities nearer Mainz were more likely to have a press by 1500. Growth here means population growth. The gains were concentrated in port cities; for other cities the estimate was small and not statistically significant. This is one study's statistical estimate. The second link is a copy of the same article, not an independent study."
+  },
+  {
+   "id": "H5",
+   "wording": "Printers in Mainz were producing papal indulgences in 1454-55, among the earliest dated European items printed with movable type.",
+   "source": "Princeton University Library, Gutenberg & After (2019)",
+   "url": "https://dpul.princeton.edu/gutenberg/feature/the-beginning-of-printing-in-mainz",
+   "second_url": "https://web.archive.org/web/20170131192359/http://www.bl.uk/eblj/1983articles/pdf/article2.pdf",
+   "found": {
+    "opened_source": true,
+    "verdict": "confirmed"
+   },
+   "refutation": {
+    "survives": true,
+    "reason": "I could not refute this. Janet Ing's article opens by calling a papal letter of indulgence, printed 1454 and sold on 22 October 1454, the earliest European movable-type printing with an absolute date. Princeton says much the same. The Berlin State Library catalogue (GW 6555 and 6556) lists both versions under Mainz, with surviving copies dated by hand into April 1455. The forms name no printer or place, so Mainz is the cataloguers' attribution, though I saw no source dispute it. Strictly, the printers made blank indulgence forms that were filled in when sold. Link problem: the live British Library copy of Ing now returns a 404. The archived copy is a 13 MB file that took minutes to download and sometimes returned a 503 error, so put the Princeton link first."
+   },
+   "caveat": "Write 'printers in Mainz', not 'Gutenberg': the forms name no printer, and the Berlin State Library catalogue (GW 6555 and 6556) assigns the two versions to two different presses. Keep 'movable type', because European woodblock prints go back to the 1420s. The day and month were written in by hand at the sale. Avoid naming the pope: Princeton and Ing say Nicholas V, the city of Mainz page says Calixtus III.",
+   "opened_in_browser": true
+  },
+  {
+   "id": "H6",
+   "wording": "In the mid-1460s Sweynheym and Pannartz ran one of Italy's first presses at a Benedictine monastery in Subiaco, near Rome.",
+   "source": "Leu, Book Printing in Europe 2/4, Swiss National Museum (2017)",
+   "url": "https://blog.nationalmuseum.ch/en/2017/05/series-book-printing-in-europa-2/",
+   "second_url": "https://dpul.princeton.edu/gutenberg/feature/beyond-mainz-the-diaspora-of-printing-shops",
+   "found": {
+    "opened_source": true,
+    "verdict": "confirmed"
+   },
+   "refutation": {
+    "survives": true,
+    "reason": "I could not refute this. The Italian excerpt is on p. 424 of the cited chapter, and that sentence places the press at the Benedictine monastery. Independent support in English: Leu says the two Germans introduced printing at the Benedictine Abbey of Saint Scholastica in Subiaco and moved to Rome in 1467. The Berlin State Library catalogue dates their Lactantius to Subiaco, 29 October 1465. Subiaco is about 50 km east of Rome, so 'near' is fair. 'One of' is right, because Princeton tentatively dates an Italian prayer book fragment a few years earlier. Citation fix: the Princeton page given as the second link does not appear to mention the monastery. Use Leu's page instead, which does and is in English."
+   },
+   "caveat": "The excerpt is Italian and means 'printed between 1464 and 1467 the first Italian incunabula'. Say 'one of the first': Princeton describes a fragment of an Italian prayer book, tentatively from Ferrara about 1462-63, which would be earlier if that dating is right. Febvre and Martin (1958) called the Subiaco location disputed and allowed that the first book might have been printed in Rome, but the recent catalogues place it at Subiaco. The one firm date is the Lactantius of 29 October 1465."
+  },
+  {
+   "id": "H7",
+   "wording": "The earliest source we found for this quotation is Alphonse de Lamartine's 1852 sketch of Gutenberg, written about 400 years later.",
+   "source": "Lamartine, Gutenberg, in Memoirs of Celebrated Characters (1854), p. 287",
+   "url": "https://archive.org/details/memoirsofcelebra02lama_0/page/n294/mode/1up",
+   "second_url": "https://archive.org/details/lecivilisateurhi00lama/page/n578/mode/1up",
+   "found": {
+    "opened_source": true,
+    "verdict": "confirmed"
+   },
+   "refutation": {
+    "survives": true,
+    "reason": "I tried to find an earlier source and could not. I checked the page images by eye: the speech is on p. 571 of Le Civilisateur, whose title page (read in the scan's text) says first year, 1852, and on p. 287 of the 1854 English translation. In archive.org's full-text index, the earliest matches for distinctive phrases were Lamartine in 1852 (French) and 1854 (English). Lamartine's closing note credits two Strasbourg scholars and Didot's treatise in general, but gives no source for this exchange. I searched the text of Didot's 1851 treatise and the speech is not there. Keep 'we found': some searches failed, and the French national library, HathiTrust and Google Books could not be searched. If you print the quotation, note that the 1854 text says 'shall soon flow'; popular versions drop 'soon'. Both links opened."
+   },
+   "caveat": "The first printing is 1852, not 1853. Say 'no earlier source found', not 'proven invention': I searched archive.org's full-text index, some searches failed, and it does not cover everything. Do not claim that none of Gutenberg's words survive. A 1434 legal letter in his name is recorded, and the 1439 Strasbourg court record reports his statements. That record does include Saspach, who had made a press, but not this speech; I checked De Vinne's 1876 translation, which gives only part of the testimony. Wikiquote's Gutenberg page does not list this quotation."
+  },
+  {
+   "id": "H8",
+   "wording": "Trade and the Church both helped printing spread: merchants financed and sold books, and church officials ordered missals and indulgences.",
+   "source": "Hulvey, in Printing R-Evolution and Society (2020); Leu (2017)",
+   "url": "https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-333-5/978-88-6969-333-5-ch-26_TsDixaq.pdf",
+   "second_url": "https://blog.nationalmuseum.ch/en/2017/05/series-book-printing-in-europa-2/",
+   "found": {
+    "opened_source": true,
+    "verdict": "confirmed"
+   },
+   "refutation": {
+    "survives": true,
+    "reason": "The wording holds, but the first link needs changing. The Hulvey page cited is only an abstract: it shows trade drawing printers to Lyon but does not say merchants financed books. The chapter PDF does: it describes a few entrepreneurs providing the finance, and editions printed for the merchant Barthelemy Buyer, who brought printing to Lyon. Link to that PDF. A 1953 Business History Review article also says merchants in Germany began financing the printing of some books. For the Church, Leu says print runs of missals were often negotiated with church officials and that the Church needed huge numbers of indulgence forms. Kawohl's commentary (copyrighthistory.org) says the Bishop of Wurzburg commissioned a 1479 breviary and later missals. A University of Pennsylvania record says a 1482-83 indulgence was printed mostly on behalf of church commissaries. Keep 'helped', since Leu also notes early Church fears about heresy."
+   },
+   "caveat": "The first link covers trade and the second covers the Church, so cite both. Say 'helped', not 'caused'. Church support was not uniform: Leu says there was early fear of heresy in books in everyday languages. Trade did not decide everything either: in Dittmar's sample 36% of seaports had a press by 1500, against 43% of other cities. Universities and travelling German printers also mattered."
+  },
+  {
+   "id": "R1",
+   "wording": "In a randomised study of 52 developers, the AI group averaged about 50% on the follow-up quiz; the no-AI group, about 65%.",
+   "source": "Shen & Tamkin, How AI Impacts Skill Formation, v3 (2026)",
+   "url": "https://arxiv.org/html/2601.20245v3",
+   "second_url": "https://www.anthropic.com/research/AI-assistance-coding-skills",
+   "found": {
+    "opened_source": true,
+    "verdict": "partly"
+   },
+   "refutation": {
+    "survives": false,
+    "reason": "The study details check out in the corrected paper (v3, 23 Nov 2026): 52 people, 26 per group, randomised, a gap of 4.15 out of 27 points (15.4%), p = 0.010. I compared the versions word by word: v1 and v2 said 17%, v3 says 15.4%. The problem is 'about two-thirds'. That is 66.7%, which brings back the old 67% and the 17-point gap the authors corrected. I measured the plotted points in Figure 6: 50.0% with AI and 65.4% without. Those averages appear only in the figure, not in the paper's text. Anthropic's write-up still prints 67% and 17%, so link to arXiv v3, not to that page. The no-AI group could use web search, so 'no-AI group' is more exact than 'coding by hand'."
+   },
+   "caveat": "Do not quote 67% or 17%. Anthropic's write-up still prints 50% vs 67% in its text, but the alt text of its own chart says about 65%, and the corrected paper gives a 15.4-point gap. If you want a number, use 'about 65%' (I read it off Figure 6; the paper's text gives only the gap). The quiz came straight after the task, so this does not show long-term skill loss. The usage patterns are tiny groups, and the authors say they are not causal. The write-up is by the same team, so it is not an independent source.",
+   "rejected_wording": "In a randomised study of 52 developers, AI users averaged about 50% on the quiz afterwards; those coding by hand, about two-thirds.",
+   "recheck": {
+    "excerpt": "\"52 participants completed the task, 26 for each\"; \"a reduction in the evaluation score by 15.4%\"",
+    "read_at": "arxiv.org/html/2601.20245v3"
+   }
+  },
+  {
+   "id": "R2",
+   "wording": "In a survey of 319 knowledge workers, higher confidence in generative AI was associated with less self-reported critical thinking.",
+   "source": "Lee et al., CHI 2025",
+   "url": "https://advait.org/files/lee_2025_ai_critical_thinking_survey.pdf",
+   "second_url": "https://www.microsoft.com/en-us/research/publication/the-impact-of-generative-ai-on-critical-thinking-self-reported-reductions-in-cognitive-effort-and-confidence-effects-from-a-survey-of-knowledge-workers/",
+   "found": {
+    "opened_source": true,
+    "verdict": "confirmed"
+   },
+   "refutation": {
+    "survives": true,
+    "reason": "I loaded the full CHI 2025 paper (the PDF opens for free) and Microsoft Research's page, and both support this. It covers 319 workers and 936 examples. Higher confidence in AI went with less critical thinking (beta = -0.69, p < 0.001). The authors say their analysis does not establish causation, and this wording respects that by keeping 'associated' and 'self-reported'. Everyone surveyed already used generative AI at work at least weekly. The DOI record shows no correction or retraction."
+   },
+   "caveat": "Association only: the authors state that their analysis does not establish causation, so do not write that AI 'reduces' critical thinking. Everything is self-reported, and the survey was in English only. The second link is the same paper, not independent evidence."
+  },
+  {
+   "id": "R3",
+   "wording": "Across 25 experiments, imagining someone's perspective did not reliably improve accuracy; asking them directly, tested in the last one, did.",
+   "source": "Eyal, Steffel & Epley, JPSP (2018)",
+   "url": "https://www.marysteffel.com/s/Eyal-Steffel-and-Epley-2018-Perspective-Mistaking.pdf",
+   "second_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29620401&rettype=abstract&retmode=text",
+   "found": {
+    "opened_source": true,
+    "verdict": "confirmed"
+   },
+   "refutation": {
+    "survives": true,
+    "reason": "I loaded the full paper and the Europe PMC abstract. The authors report 25 experiments with no consistent accuracy gain from imagining another person's view, and if anything a drop. In Experiment 25 (104 couples), people who asked their partner about all the topics got 8.60 of 20 exactly right, against 4.90 for controls and 3.95 for those who imagined. Keep 'tested in the last one', because the asking result rests on that single study. Accuracy rose only on topics the couple had actually discussed. The DOI record shows no correction or retraction."
+   },
+   "caveat": "The conversation result rests on one experiment with romantic couples, and accuracy rose only on the topics they had actually discussed. Do not write that 25 experiments showed conversation works. The second link is PubMed's plain-text record. The normal page, pubmed.ncbi.nlm.nih.gov/29620401, should open in a browser, but its bot check stopped my automated load."
+  },
+  {
+   "id": "R4",
+   "wording": "In experiments with 2,405 people, sycophantic AI made users surer they were right and less willing to repair conflicts, yet was preferred.",
+   "source": "Cheng et al., Science (2026)",
+   "url": "https://www.eurekalert.org/news-releases/1120819",
+   "second_url": "https://www.eurekalert.org/news-releases/1120819",
+   "found": {
+    "opened_source": true,
+    "verdict": "confirmed"
+   },
+   "refutation": {
+    "survives": true,
+    "reason": "The PubMed and Europe PMC records give the same abstract: three preregistered experiments, N = 2405, with these effects, and sycophantic models trusted and preferred. Stanford's release (https://www.eurekalert.org/news-releases/1120819) agrees, saying 'more than 2,400', and is the friendlier link for readers. I could not open the full Science paper because the site blocked me. The study measured intentions, not later behaviour, and 'less willing' respects that. A later preregistered study (arXiv 2606.21317, N = 2,610) found that warning labels did not reliably reduce these effects. I found no failed replication, correction or retraction. Do not mix in the preprint's figures (two experiments, N = 1604, 50%)."
+   },
+   "caveat": "I read the abstract, not the full paper: science.org blocked automated loading. For a reader-friendly link use pubmed.ncbi.nlm.nih.gov/41886588 (not loaded, bot check) or the Stanford release in the second link (loaded). Do not mix versions: the free arXiv preprint 2510.01395 reports two experiments, N = 1604 and 50%. The journal publisher's press release also says two follow-up experiments, but the paper's abstract says three. Science printed a letter about the study and the authors' reply on 16 July 2026; I could not open the text of either."
+  },
+  {
+   "id": "R5",
+   "wording": "In a 199-person experiment, designs pushing people to think first cut overreliance compared with ordinary AI advice, but were rated more complex.",
+   "source": "Buçinca, Malaya & Gajos (2021)",
+   "url": "https://arxiv.org/abs/2102.09692",
+   "second_url": null,
+   "found": {
+    "opened_source": true,
+    "verdict": "confirmed"
+   },
+   "refutation": {
+    "survives": false,
+    "reason": "The abstract supports 'liked least', but the paper's own results table does not. On wanting to use the system often, think-first designs scored 3.62 and ordinary AI advice 3.78, which is not a significant difference. Trust did not differ significantly either. The option people liked least was having no AI at all (3.13). What did differ significantly was complexity: 2.95 for think-first designs against 2.64. The authors base the trade-off on weak correlations between ratings and performance (about -0.16 to -0.29). Overreliance fell clearly on one of two measures: 64% to 48% for spotting the main carbohydrate source (p = .003), but only 30% to 26% on the overall choice, which was not significant. If you need the original point, attribute it: the authors' abstract says the designs that cut overreliance most got the least favourable ratings."
+   },
+   "caveat": "Reduced, not removed. On the overall decision the drop (30% to 26%) was not significant, and overall performance was no better than with ordinary AI advice. When the AI was wrong, people with no AI at all did best. The comparison is with AI advice plus explanations, not with no AI. The designs helped people who enjoy effortful thinking more.",
+   "rejected_wording": "In a 199-person experiment, making people think before accepting AI advice reduced overreliance, but the most effective designs were liked least.",
+   "recheck": {
+    "excerpt": "\"overrelied {CFF} < {SXAI} 0.64 0.48, p = .003\"; N=199",
+    "read_at": "arxiv.org/html/2102.09692"
+   }
+  },
+  {
+   "id": "R6",
+   "wording": "In a 404-person study, an AI that sometimes said \"I'm not sure\" left people more accurate than one that voiced no doubt.",
+   "source": "Kim et al., FAccT 2024",
+   "url": "https://arxiv.org/abs/2405.00623",
+   "second_url": null,
+   "found": {
+    "opened_source": true,
+    "verdict": "confirmed"
+   },
+   "refutation": {
+    "survives": false,
+    "reason": "The facts check out in the full paper. First-person doubt cut agreement from 80.9% to 74.8% and raised accuracy from 63.9% to 72.8%, both significant. The wording overreaches because it never says 'more accurately than what'. The gain is only against the same AI voicing no doubt (92 people against 104). People with no AI scored highest, at 74.2%, though the paper did not test that against the doubt group. The AI voiced doubt in only half its answers, so 'sometimes' is more exact. It is also true that people agreed with the doubtful AI less often, if you want to add that. The questions were medical only, and the test AI was set to be wrong half the time."
+   },
+   "caveat": "People with no AI were the most accurate (74.2%), because the test AI was set up to be wrong on half the questions. Overreliance fell but did not disappear, and people were also less willing to use the unsure AI. Only medical questions were tested. The 404 people were split across four groups. The exact percentages are in the full text at arxiv.org/html/2405.00623.",
+   "rejected_wording": "In a 404-person study, an AI that said \"I'm not sure, but...\" was agreed with less, and people answered more accurately.",
+   "recheck": {
+    "excerpt": "\"Correct is significantly higher in Uncertain1st (72.8%) than Control (63.9%)\"; N=404",
+    "read_at": "arxiv.org/html/2405.00623"
+   }
+  },
+  {
+   "id": "R7",
+   "wording": "HaLLMark highlights AI-written text; in a study of 13 creative writers, it helped them keep a sense of control and ownership.",
+   "source": "Hoque et al., HaLLMark, CHI 2024",
+   "url": "https://arxiv.org/abs/2311.13057",
+   "second_url": null,
+   "found": {
+    "opened_source": true,
+    "verdict": "confirmed"
+   },
+   "refutation": {
+    "survives": true,
+    "reason": "I loaded the abstract and full text (v4). This is the authors' own conclusion, closely paraphrased. All 13 writers tried both HaLLMark and a ChatGPT-like tool. AI-written text is shown in orange and AI-influenced text in green. Keep '13' in the sentence, because the evidence is thin. Ownership was a single question about how comfortable they would be publishing under their own name (4.92 against 3.39 out of 7). The confidence intervals overlap and the authors chose not to run significance tests. The control finding comes from interviews. Do not call it proof."
+   },
+   "caveat": "Very small sample, and the confidence intervals for the ownership ratings overlap, so do not call it proof. The tool is a research prototype tested only with creative writers. Two of the 13 thought the display could make some writers nervous about overusing AI. The current arXiv version is v4 (March 2024), not v3. The detailed numbers are in the full text at arxiv.org/html/2311.13057v4."
+  },
+  {
+   "id": "R8",
+   "wording": "One observational study saw unassisted adenoma detection fall from 28.4% to 22.4% after AI arrived; a later trial found no such drop.",
+   "source": "Budzyń et al., Lancet Gastroenterology & Hepatology (2025); Pedersen et al., Endoscopy (2026)",
+   "url": "https://www.eurekalert.org/news-releases/1094223",
+   "second_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40816301&rettype=abstract&retmode=text",
+   "found": {
+    "opened_source": true,
+    "verdict": "confirmed"
+   },
+   "refutation": {
+    "survives": true,
+    "reason": "Supported as written. PubMed's abstract and The Lancet's release give the same figures (226 of 795 down to 145 of 648, p = 0.0089), and a University of Oslo page gives them rounded. The wording claims no cause. Printed alone, though, it is one-sided, so I recommend the longer wording and citing both studies. I loaded the full text of the later trial: Pedersen et al., Endoscopy 2026;58:1003, https://doi.org/10.1055/a-2858-7084, 13 endoscopists, 5,013 colonoscopies. It found no significant change after AI was removed. Its limits: it counted polyps of 5 mm or more rather than adenomas, and the authors say it may have been too small to catch modest effects. An outside expert also noted that colonoscopies nearly doubled after AI arrived (795 to 1,382), which could explain the Polish drop. The Lancet paper has a November 2025 erratum I could not open; PubMed's current abstract still shows these figures."
+   },
+   "caveat": "Newer evidence disagrees, so do not write 'AI erodes doctors' skills'. A 2026 prospective trial (Pedersen et al., Endoscopy 58:1003, 13 endoscopists, 5,013 colonoscopies) found no deskilling after AI was removed. A 5-year cohort in Gastroenterology (Dec 2026) reports no association in its title; no abstract was available. One outside expert suggested that a near-doubling of workload could explain the drop. The paper has an erratum (Nov 2025) whose text I could not open; PubMed's current abstract shows these same figures. The Lancet site blocked automated loading, so I read the press release and abstract, not the full paper."
+  },
+  {
+   "id": "R9",
+   "wording": "ChatGPT, Gemini and Claude already offer learning features that, their makers say, ask guiding questions instead of simply giving answers.",
+   "source": "OpenAI, Google and Anthropic product pages",
+   "url": "https://blog.google/products-and-platforms/products/education/guided-learning/",
+   "second_url": "https://blog.google/products-and-platforms/products/education/guided-learning/",
+   "found": {
+    "opened_source": true,
+    "verdict": "confirmed"
+   },
+   "refutation": {
+    "survives": false,
+    "reason": "Each company's live page describes question-led learning, so the core is sound, but 'each offer a learning mode' is out of date for Claude. Anthropic's help notice of 1 June 2026 (archived; the live page now returns 404) says Learning stopped being a default style and became a skill users must add themselves. Its live mention of a learning mode is on the higher-education page. A judge who opens Claude may therefore find no such mode. I could not confirm inside the app that the Learning skill is still listed. These are also the makers' own descriptions, and OpenAI's page says study mode may sometimes give a direct answer. The caveat still holds: do not claim that an AI that asks questions first is new."
+   },
+   "caveat": "These are the companies' own descriptions, not proof that people learn more. OpenAI says study mode may sometimes give a direct answer. I found no current Anthropic page on how to switch Learning mode on in the Claude app, so do not describe the steps. Because all three exist, the entry should not claim that an AI that asks questions first is new.",
+   "rejected_wording": "ChatGPT, Claude and Gemini each already offer a learning mode that guides people with questions instead of only giving answers.",
+   "recheck": {
+    "excerpt": "OpenAI: \"Instead of only giving a final answer, ChatGPT can ask questions\"; Google: \"using questions and rich responses\"; Anthropic: \"it asks questions that help you find the answers yourself\"",
+    "read_at": "help.openai.com; blog.google; claude.com"
+   }
+  }
+ ]
+}

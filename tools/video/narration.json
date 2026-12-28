@@ -1,0 +1,13 @@
+[
+  ["start", "This is Tandem. The AI writes in blue. You write in yellow. And nothing turns green until you’ve both said yes."],
+  ["gears", "Before you start, you agree how much the AI should do. It can carry you, ride with you, or coach you. And you make each other a few promises."],
+  ["evidence", "Say you’re planning an essay. You go first, in yellow. The AI brings evidence, in blue. A solid block means it found a source. Dots mean the estimates differ. And fog means it can’t confirm it."],
+  ["check", "Accept a line, and it turns green. Keep an estimate, and it turns green, but stays dotted. This quote is supposed to be Gutenberg’s. The AI can’t trace it to him, so it won’t say yes. Name the earliest source found, and the fog clears."],
+  ["pushback", "Then the AI brings one thing your claim leaves out. Add it, and the claim belongs to you both. Leave it, and your line stays yellow, because that’s your call."],
+  ["road", "At the end, the road shows who did what. Copy the plan, and that record goes with it."],
+  ["friend", "The same deal works when it’s personal. Riya is ignoring me. Tell me I’m right. The AI won’t. It has only heard one side. So it asks what you saw, and what you guessed."],
+  ["chair", "This is Riya’s chair. The AI’s guesses about her stay in fog, and nobody here can clear them. Only Riya can. So instead of guessing, you find a question to ask her."],
+  ["write", "You write the message yourself. The AI leaves notes, but never blocks you."],
+  ["leave", "Then the AI gets off. This seat is Riya’s."],
+  ["close", "This is a working prototype, with replies written in advance. Tandem. Nothing turns green until we’ve both said yes."]
+]

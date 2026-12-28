@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset="utf-8"><title>stills</title><body><script type="module">
+import { camera, save } from './grab.js';
+const cam = await camera('/index.html', 1280, 720), { win, doc, stage, clock } = cam, words = {}, wait = ms => new Promise(r => setTimeout(r, ms)); stage.manual(true); clock.take();
+const run = (n = 60) => { for (let i = 0; i < n; i++) { clock.step(1000 / 30); stage.step(1 / 30); } };
+const at = async (i, p, n) => { const e = doc.querySelectorAll('.act')[i], r = e.getBoundingClientRect(); win.scrollTo(0, win.scrollY + r.top + (r.height - 720) * p); await wait(30); run(n); };
+const go = async (...ks) => { for (const k of ks) { cam.key(k).click(); run(50); await wait(10); } };
+async function shot(name, box, sel) { const s = 2.5, full = Object.assign(document.createElement('canvas'), { width: 1280 * s, height: 720 * s }); await cam.draw(full.getContext('2d'), 0, 0, full.width, full.height); const [x, y, w, h] = box, cv = Object.assign(document.createElement('canvas'), { width: w * s, height: h * s }); cv.getContext('2d').drawImage(full, -x * s, -y * s); await save(cv, name + '.png'); words[name] = [...doc.querySelectorAll(sel)].filter(e => e.offsetParent).map(e => e.textContent.trim().replace(/\s+/g, ' ')).join(' '); }
+run(150); for (let i = 0; i < 46; i++) { win.dispatchEvent(new win.PointerEvent('pointermove', { clientX: 260 + i * 15, clientY: 330 + Math.sin(i / 6) * 170 })); run(1); } await shot('hero', [0, 0, 1280, 720], '#top button, .mark, .hero h1, .pour, .film-road button');
+await at(4, 0.52, 150); for (let i = 0; i < 46; i++) { stage.fog.sweep(70 + i * 15, 300 + Math.sin(i / 7) * 60); run(1); } await shot('fog', [0, 74, 1280, 590], '.sweep, .behind p');
+await at(5, 0.93, 220); await shot('goodbye', [0, 74, 1280, 590], '.seat');
+await go('go-essay', 'ui-start'); const t = cam.key('new-claim'); t.value = 'Trade carried printers from city to city.'; t.dispatchEvent(new win.Event('input', { bubbles: true })); await go('write-claim', 'open-venice', 'choose-venice-keep', 'open-books', 'choose-books-keep'); run(120); win.scrollTo(0, 0); run(5);
+const r = [...doc.querySelectorAll('.evidence .slab')].map(e => e.getBoundingClientRect()), y = Math.min(...r.map(q => q.top)) - 12, b = Math.max(...r.map(q => q.bottom)) + 9; await shot('evidence', [44, y, 1192, b - y], '.evidence .slab :is(.words p, .who, .tags span)');
+await fetch('/?n=words.json', { method: 'POST', body: JSON.stringify(words) }); document.title = 'done';
+</script>

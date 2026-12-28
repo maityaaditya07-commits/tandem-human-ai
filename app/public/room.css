@@ -1,0 +1,12 @@
+@import url(/street.css);
+body { min-height: 100vh; min-height: 100dvh; } h1, h2, p, li, summary { overflow-wrap: anywhere; } a { color: #000; text-underline-offset: 3px; } small { font-size: 16px; }
+.bar { gap: 18px; justify-content: flex-start; border-bottom: 4px solid #000; background: #fff; padding: 10px 4vw; } .bar .room { font-size: 24px; font-weight: 850; letter-spacing: -.02em; } .kept { margin-left: auto; font-size: 16px; } .link { font-size: 16px; font-weight: 700; border: 2px solid #000; border-radius: 99px; padding: 4px 12px; } .link[data-ready=true] { background: var(--both); } .link:empty { display: none; }
+.stage { padding: 5vh 4vw 12vh; } h1.ask { font-size: clamp(36px, 5.4vw, 80px); } .field { display: grid; gap: 6px; } .field small { font-weight: 500; }
+input[type=text], input[type=datetime-local], select { font: inherit; width: 100%; min-height: 50px; border: 3px solid #000; border-radius: 10px; padding: 8px 12px; background: #fff; color: #000; }
+.noai { border: 3px solid #000; border-radius: 12px; padding: 12px 16px; background: #fff; max-width: 62ch; } .row { flex-wrap: wrap; align-items: center; }
+.evidence { border-left: 6px solid #000; padding: 4px 0 4px 16px; display: grid; gap: 10px; } .evidence[data-status=backs] { border-color: var(--both); } .evidence blockquote { margin: 0; display: grid; gap: 4px; max-width: 65ch; } .evidence blockquote p::before { content: '“'; } .evidence blockquote p::after { content: '”'; } .evidence summary { cursor: pointer; font-weight: 700; min-height: 32px; } .more { display: grid; gap: 8px; justify-items: start; padding: 12px 0; border-top: 2px solid #000; }
+@media (max-width: 640px) { .bar { flex-wrap: wrap; gap: 6px 12px; } .bar .room { font-size: 20px; } .stage { padding-top: 28px; } }
+.help { border: 4px solid #000; border-radius: 20px; padding: 26px; background: #fff; display: grid; gap: 14px; justify-items: start; max-width: 700px; } .help ul { display: grid; gap: 6px; font-size: 20px; } .help a { font-weight: 850; } .help:focus { outline: none; }
+.help h1 { font-size: 36px; }
+.evidence a { display: inline-block; padding: 3px 0; }
+.noai a { display: inline-block; padding: 2px 0; }

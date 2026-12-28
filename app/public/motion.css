@@ -1,0 +1,5 @@
+/* A house opens into its room, and closes again on the way out. */
+@view-transition { navigation: auto; } ::view-transition-group(room) { animation-duration: .5s; animation-timing-function: cubic-bezier(.6, 0, .15, 1); } ::view-transition-old(room), ::view-transition-new(room) { height: 100%; width: 100%; object-fit: cover; object-position: 0 0; } ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+[data-still] *, [data-still] *::before, [data-still] *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } #still { display: none; } }
+#still { min-height: 38px; font-size: 15px; padding: 4px 12px; border-width: 2px; border-radius: 99px; }

@@ -1,0 +1,72 @@
+<!DOCTYPE html><meta charset="utf-8"><title>film</title><body><canvas id="v" width="1920" height="1080" style="width:960px"></canvas><script type="module">
+import { camera } from './grab.js';
+const FPS = 30, W = 1360, H = 680, BAR = 120, K = 1920 / W, SHEET = 1080 - BAR;
+const plan = await (await fetch('/_/timing.json')).json(), test = new URLSearchParams(location.search).get('scene');
+const cam = await camera('/index.html', W, H), { win, doc, clock, key, stage } = cam; stage.manual(true);
+Object.defineProperty(win.navigator, 'clipboard', { value: { writeText: async () => {} } });
+const f = new FontFace('Tandem', 'url(/fonts/recursive-latin.woff2)', { weight: '400 900' }); document.fonts.add(await f.load());
+const cv = document.querySelector('#v'), cx = cv.getContext('2d'), sheet = Object.assign(document.createElement('canvas'), { width: 1920, height: SHEET }), sx = sheet.getContext('2d');
+let glideTo = null; const acts = doc.querySelectorAll('.act');
+const place = (i, p) => { const r = acts[i].getBoundingClientRect(); return win.scrollY + r.top + (r.height - H) * p; };
+const travel = (i, p, sec) => () => { glideTo = { from: win.scrollY, to: place(i, p), t0: now, ms: sec * 1000 }; };
+let frame = 0, dirty = true, list = [], caption = '', shown = null, posts = new Set();
+const mouse = { x: 1100, y: 700, from: null, to: null, t0: 0, ms: 1, press: -9999 }; let now = 0;
+mouse.path = null; const smooth = t => t * t * (3 - 2 * t);
+async function shoot() {
+  if (mouse.path) { const q = mouse.path((now - mouse.t0) / 1000); if (q) { mouse.x = q[0]; mouse.y = q[1]; } else mouse.path = null; }
+  if (mouse.to) { const p = Math.min(1, (now - mouse.t0) / mouse.ms), e = smooth(Math.max(0, p)); mouse.x = mouse.from.x + (mouse.to.x - mouse.from.x) * e; mouse.y = mouse.from.y + (mouse.to.y - mouse.from.y) * e; if (p >= 1) mouse.to = null; }
+  if (glideTo) { const p = Math.min(1, (now - glideTo.t0) / glideTo.ms); win.scrollTo(0, glideTo.from + (glideTo.to - glideTo.from) * smooth(p)); if (p === 1) glideTo = null; }
+  const live = clock.busy() || doc.body.dataset.page === 'start'; clock.step(1000 / FPS); win.dispatchEvent(new win.PointerEvent('pointermove', { clientX: mouse.x, clientY: mouse.y })); stage.step(1 / FPS);
+  sx.fillStyle = '#fff'; sx.fillRect(0, 0, 1920, SHEET); await cam.draw(sx, 0, 0, 1920, SHEET, live || dirty); dirty = false;
+  const id = [frame, mouse.x.toFixed(1), mouse.y.toFixed(1), Math.min(now - mouse.press, 400) | 0, caption].join();
+  if (id === shown && list.length) list.at(-1).n++;
+  else {
+    cx.drawImage(sheet, 0, 0); const px = mouse.x * K, py = mouse.y * K, r = (now - mouse.press) / 400;
+    if (r >= 0 && r < 1) { cx.beginPath(); cx.arc(px, py, 14 + 34 * r, 0, 7); cx.lineWidth = 6 * (1 - r); cx.strokeStyle = '#000'; cx.stroke(); }
+    cx.save(); cx.translate(px, py); cx.scale(1.9, 1.9); cx.beginPath(); for (const [x, y] of [[0, 0], [0, 19], [4.6, 14.8], [7.7, 21.8], [10.9, 20.4], [7.9, 13.6], [14, 13.4]]) cx.lineTo(x, y); cx.closePath(); cx.lineJoin = 'round'; cx.lineWidth = 3; cx.strokeStyle = '#fff'; cx.stroke(); cx.fillStyle = '#000'; cx.fill(); cx.restore();
+    cx.fillStyle = '#000'; cx.fillRect(0, SHEET, 1920, BAR); cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.font = '600 42px Tandem'; cx.fillText(caption, 960, SHEET + BAR / 2 + 2, 1840);
+    const name = `f${String(frame).padStart(5, '0')}.jpg`; list.push({ name, n: 1 }); shown = id;
+    const body = await new Promise(r => cv.toBlob ? r(cv.toDataURL('image/jpeg', 0.93)) : r()); const bin = atob(body.split(',')[1]), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+    const p = fetch('/?n=' + name, { method: 'POST', body: a }).then(r => { if (!r.ok) throw Error('lost ' + name); }).finally(() => posts.delete(p)); posts.add(p); if (posts.size > 6) await Promise.race(posts);
+  }
+  frame++; now += 1000 / FPS;
+}
+let sid = 0; const sheetId = () => sid;
+const touch = () => { dirty = true; sid = frame; };
+const where = k => { const e = key(k), r = (e.matches('input') ? e.nextElementSibling?.getClientRects().length && e.closest('.choices') ? e.nextElementSibling : e.closest('label') : e).getBoundingClientRect(); return { x: r.left + Math.min(r.width * 0.6, r.width - 14), y: r.top + r.height * 0.62 }; };
+const glide = (k, ms = 650) => { Object.assign(mouse, { from: { x: mouse.x, y: mouse.y }, to: typeof k === 'string' ? where(k) : k, t0: now, ms }); };
+const wander = (sec, f) => () => { Object.assign(mouse, { to: null, t0: now, path: t => t < sec ? f(t) : null }); };
+const press = (at, q, how = e => e.click()) => [[at - 0.6, () => glide((() => { const r = doc.querySelector(q).getBoundingClientRect(); return { x: r.left + r.width * 0.6, y: r.top + r.height * 0.6 }; })(), 550)], [at, () => { mouse.press = now; how(doc.querySelector(q)); touch(); }]];
+const tap = (at, k) => [[at - 0.7, () => glide(k)], [at, () => { mouse.press = now; const e = key(k); e.focus(); e.click(); touch(); }]];
+const put = (k, v) => { const t = key(k); t.value = v; t.dispatchEvent(new win.Event('input', { bubbles: true })); touch(); };
+const typing = (a, b, k, text) => [[a - 0.6, () => glide(k)], ...[...text].map((_, i) => [a + (b - a) * i / text.length, () => put(k, text.slice(0, i + 1))])];
+const CLAIM = 'Trade carried printers from city to city.', GOOD = 'Hey Riya, I haven’t heard from you this week and I miss you. Are you okay?';
+const SCENES = {
+  start: d => [[0, wander(d - 0.7, t => [W * (0.5 + 0.36 * Math.sin(t * 1.25)), H * (0.46 + 0.24 * Math.sin(t * 2.1))])], [d - 0.6, travel(1, 0.13, 1.5)]],
+  gears: d => [[0.4, () => glide({ x: W * 0.52, y: H * 0.5 })], [4.35, travel(1, 0.5, 0.75)], [5.35, travel(1, 0.86, 0.75)], [6.7, () => { key('go-essay').click(); touch(); }], [7.4, () => glide('pick-ride')], ...tap(d + 0.45, 'ui-start')],
+  evidence: d => [...typing(1.6, d * 0.33, 'new-claim', CLAIM), ...tap(d * 0.33 + 0.75, 'write-claim'), [d * 0.53, () => glide('block-venice', 500)], [d * 0.655, () => glide('block-books', 500)], [d * 0.84, () => glide('block-quote', 500)]],
+  check: d => [...tap(0.75, 'open-venice'), ...tap(1.9, 'choose-venice-keep'), ...tap(3.4, 'open-books'), ...tap(4.7, 'choose-books-keep'), ...tap(d * 0.5, 'open-quote'), ...tap(d - 1.5, 'choose-quote-fix')],
+  pushback: d => [...tap(0.8, 'next'), ...tap(d * 0.47, 'widen')],
+  road: d => [...tap(0.75, 'next'), ...tap(d - 1.6, 'ui-copy')],
+  friend: d => [...tap(0.7, 'ui-home'), [0.75, () => { win.scrollTo(0, place(4, 0.09)); }], [2.0, travel(4, 0.14, 2.6)], [4.9, travel(4, 0.3, 0.9)], [8.0, () => { key('go-chair').click(); key('ui-start').click(); touch(); }], ...tap(9.6, 'sort-silence-saw'), ...tap(d - 0.1, 'sort-ignoring-guessed')],
+  chair: d => [[0.35, () => { key('ui-home-top').click(); win.scrollTo(0, place(4, 0.55)); touch(); }], [1.2, wander(4.6, t => [W * (0.5 + 0.38 * Math.sin(t * 1.5 - 1.2)), H * (0.44 + 0.13 * Math.sin(t * 3.1))])], [5.2, travel(4, 0.74, 0.9)], [7.3, () => { key('ui-resume').click(); key('next').click(); touch(); }], ...tap(d - 0.3, 'idea-0')],
+  write: d => [...tap(0.75, 'next'), ...typing(1.5, 2.6, 'type', 'You always ignore me.'), [d - 0.9, () => put('type', '')], ...typing(d - 0.8, d + 1.7, 'type', GOOD)],
+  leave: d => [...tap(0.7, 'next'), [1.6, () => glide({ x: W - 50, y: H - 30 }, 700)]],
+  close: d => [[0, () => { key('home').click(); touch(); }], [0.6, wander(8.5, t => [W * (0.5 + 0.34 * Math.sin(t * 1.1)), H * (0.46 + 0.22 * Math.sin(t * 1.9))])]],
+};
+clock.take(); clock.step(6000); for (let i = 0; i < 120; i++) stage.step(1 / 30); touch();
+try {
+  for (const s of plan) {
+    if (test && !s.last && s.id !== test && test !== 'all') { /* play earlier scenes without filming them */ }
+    const acts = SCENES[s.id](s.speech).filter(a => a).sort((a, b) => a[0] - b[0]), t0 = now, end = now + s.total * 1000; let i = 0;
+    while (now < end - 1) {
+      while (i < acts.length && acts[i][0] * 1000 <= now - t0 + 1) await acts[i++][1]();
+      caption = (s.captions.find(c => (now - t0) / 1000 >= c.from && (now - t0) / 1000 < c.to) || { text: '' }).text;
+      await shoot();
+    }
+    if (i < acts.length) throw Error(`${s.id}: ${acts.length - i} actions did not fit`);
+    document.title = `film ${s.id} ${frame}`;
+  }
+  await Promise.all(posts); await fetch('/?n=frames.json', { method: 'POST', body: JSON.stringify(list) }); document.title = `done ${frame}`;
+} catch (e) { document.title = 'FAILED ' + e.message; console.error(e); }
+</script>
