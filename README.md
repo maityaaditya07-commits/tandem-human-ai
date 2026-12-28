@@ -10,13 +10,13 @@ Green means agreed, not true. When the AI can't confirm something, it says so, a
 
 ## See it
 
+- **[Try it online](https://tandem-human-ai.vercel.app)** (the eight rooms; the original prototype is at [/ride/](https://tandem-human-ai.vercel.app/ride/))
 - **[Read the entry](submission/redesign_teamname.pdf)** (PDF, 4 pages)
 - **[Watch the walkthrough](submission/tandem_walkthrough.mp4)** (video, 1 min 53 s)
+
 | Doubt you can see | An AI that steps aside |
 |---|---|
 | ![Guesses about a friend shown as fog at night](tools/pdf/fog.jpg) | ![The AI gets off the bicycle and leaves the seat for a friend](tools/pdf/goodbye.jpg) |
-
-- **[Try it online](https://tandem-human-ai.vercel.app)** (the eight rooms; the original prototype is at [/ride/](https://tandem-human-ai.vercel.app/ride/))
 
 ## What's in this repo
 
