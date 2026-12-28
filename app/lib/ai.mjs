@@ -6,7 +6,8 @@ const SAY = {
   busy: 'The AI service is busy or your free limit is used up. Try again in a minute.', down: 'The AI service had a problem. Try again shortly.',
   offline: 'The server can’t reach the AI service. Check your internet connection.', slow: 'The AI took too long to answer. Try again.', bad_reply: 'The AI’s answer came back broken, so it isn’t shown. Try again.',
 };
-const fail = code => new AiError(code, SAY[code]);
+// Visitors to the online version can't change its settings, so it doesn't tell them to.
+const ONLINE = { no_key: 'No AI is connected to this site yet.', bad_key: 'The AI service refused this site’s key.', bad_model: 'The AI service doesn’t know this site’s model.', offline: 'This site can’t reach the AI service right now.' };
 const SERVICES = {
   nvidia: { url: 'https://integrate.api.nvidia.com/v1/chat/completions', model: 'nvidia/nemotron-3.5-lightning-30b-a3b', extra: { chat_template_kwargs: { enable_thinking: false } } },
   gemini: { url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', model: 'gemini-flash-latest', extra: {} },
@@ -20,7 +21,8 @@ export function parseJson(text) {
   }
   return null;
 }
-export function makeAi(env, doFetch = fetch, { wait = 1500, timeout = 45000 } = {}) {
+export function makeAi(env, doFetch = fetch, { wait = 1500, timeout = 45000, online = false } = {}) {
+  const SAID = online ? { ...SAY, ...ONLINE } : SAY, fail = code => new AiError(code, SAID[code]);
   const provider = env.NVIDIA_API_KEY ? 'nvidia' : env.GEMINI_API_KEY ? 'gemini' : null, s = SERVICES[provider], key = env[`${provider?.toUpperCase()}_API_KEY`], model = env[`${provider?.toUpperCase()}_MODEL`] || s?.model;
   async function once({ system, user, maxTokens = 1200, temperature = 0.4 }) {
     let r; try { r = await doFetch(s.url, { method: 'POST', signal: AbortSignal.timeout(timeout), headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ model, messages: [...(system ? [{ role: 'system', content: system }] : []), { role: 'user', content: user }], max_tokens: maxTokens, temperature, stream: false, ...s.extra }) }); }
@@ -32,5 +34,5 @@ export function makeAi(env, doFetch = fetch, { wait = 1500, timeout = 45000 } = 
   async function ask(q) { if (!s) throw fail('no_key'); try { return await once(q); } catch (e) { if (!['busy', 'down'].includes(e.code)) throw e; await new Promise(d => setTimeout(d, wait)); return once(q); } }
   // check(value) returns true, or a sentence saying what is wrong. One second chance, with that sentence.
   async function json(q, check) { let user = q.user; for (let i = 0; i < 2; i++) { const v = parseJson(await ask({ ...q, user })), why = v === null ? 'the reply was not valid JSON' : check(v); if (why === true) return v; user = `${q.user}\n\nYour last reply was rejected: ${why}. Reply with only the corrected JSON.`; } throw fail('bad_reply'); }
-  return { ask, json, status: () => ({ ready: !!s, provider, model: model || null, note: s ? null : SAY.no_key }) };
+  return { ask, json, status: () => ({ ready: !!s, provider, model: model || null, note: s ? null : SAID.no_key }) };
 }

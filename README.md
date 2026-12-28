@@ -12,10 +12,11 @@ Green means agreed, not true. When the AI can't confirm something, it says so, a
 
 - **[Read the entry](submission/redesign_teamname.pdf)** (PDF, 4 pages)
 - **[Watch the walkthrough](submission/tandem_walkthrough.mp4)** (video, 1 min 53 s)
-
 | Doubt you can see | An AI that steps aside |
 |---|---|
 | ![Guesses about a friend shown as fog at night](tools/pdf/fog.jpg) | ![The AI gets off the bicycle and leaves the seat for a friend](tools/pdf/goodbye.jpg) |
+
+- **[Try it online](https://tandem-human-ai.vercel.app)** (the eight rooms; the original prototype is at [/ride/](https://tandem-human-ai.vercel.app/ride/))
 
 ## What's in this repo
 
@@ -69,7 +70,11 @@ Keep `app/.env` private. Git is set to ignore it.
 
 ### Your data
 
-Your work is saved on your own computer, in `app/data/`. Text you ask the AI about goes to the AI service you connect. Checking a source sends key words to Wikipedia.
+Your work is saved on your own computer, in `app/data/`. On the online version it is saved only in your own browser. Text you ask the AI about goes to the AI service you connect. Checking a source sends key words to Wikipedia.
+
+## Put it online
+
+The repo deploys to [Vercel](https://vercel.com) as it is. Leave the project's Root Directory empty. To connect an AI, add `NVIDIA_API_KEY` or `GEMINI_API_KEY` under Environment Variables, then redeploy. Every visitor then shares that key's limit.
 
 ## Run the tests
 

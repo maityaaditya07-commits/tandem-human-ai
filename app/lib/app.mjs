@@ -1,12 +1,12 @@
 // The whole server as one function: request in, response out. server.mjs only connects it to a port.
-import fs from 'node:fs/promises'; import path from 'node:path'; import { randomUUID } from 'node:crypto'; import { AiError } from './ai.mjs'; import { KEEP } from './db.mjs';
+import fs from 'node:fs/promises'; import path from 'node:path'; import { randomUUID } from 'node:crypto'; import { AiError } from './ai.mjs'; import { KEEP } from './keep.mjs';
 import { Refuse } from './refuse.mjs'; import { makeSources, SourceError } from './sources.mjs'; import { checkClaim } from './check.mjs'; import { tandem } from './rooms/tandem.mjs'; import { fog } from './rooms/fog.mjs'; import { chair } from './rooms/chair.mjs'; import { wayback } from './rooms/wayback.mjs'; import { council } from './rooms/council.mjs'; import { margin } from './rooms/margin.mjs'; import { table } from './rooms/table.mjs'; import { history, wishes } from '../public/garden/rules.js';
 export const ROOMS = ['tandem', 'fog', 'chair', 'garden', 'council', 'margin', 'wayback', 'table'];
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8' };
 const LIMIT = 200_000, SAFE = { 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'cache-control': 'no-store' };
 // What each room can ask the server to do. A Map, so only what is listed here exists.
 const ACTIONS = new Map(Object.entries({ check: checkClaim, 'tandem/line': tandem.line, 'tandem/view': tandem.view, 'fog/ask': fog.ask, 'chair/listen': chair.listen, 'wayback/opener': wayback.opener, 'council/voice': council.voice, 'council/answer': council.answer, 'margin/note': margin.note, 'table/hear': table.hear, 'table/draft': table.draft, 'table/room': table.room }));
-export function makeApp({ db, ai, root, sources = makeSources(), perMinute = 20 }) {
+export function makeApp({ db, ai, root, sources = makeSources(), perMinute = 20, online = false }) {
   const uses = new Map(), json = (status, v, headers = {}) => ({ status, headers: { 'content-type': 'application/json; charset=utf-8', ...headers }, body: JSON.stringify(v) });
   const local = h => /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(h || '');
   const read = r => { if (r.body.length > LIMIT) throw new Refuse(413, 'That is too large to save.'); let v; try { v = JSON.parse(r.body || '{}'); } catch { throw new Refuse(400, 'That request could not be read.'); } if (!v || typeof v !== 'object' || Array.isArray(v)) throw new Refuse(400, 'That request could not be read.'); return v; };
@@ -35,9 +35,9 @@ export function makeApp({ db, ai, root, sources = makeSources(), perMinute = 20 
   return async function handle(r) {
     const h = r.headers, seen = h.cookie?.match(/(?:^|;\s*)who=([0-9a-f-]{36})/)?.[1], who = seen || randomUUID(); let out;
     try {
-      if (!local(h.host) || h.origin && !local(h.origin.replace(/^https?:\/\//, ''))) throw new Refuse(403, 'This app only answers its own pages.');
-      const p = r.url.split('?')[0]; out = p.startsWith('/api/') ? await api(r, p, who) : r.method === 'GET' || r.method === 'HEAD' ? p === '/ride' ? { status: 302, headers: { location: '/ride/' }, body: '' } : await file(p) : null; out ||= json(404, { error: 'There is nothing at that address.' });
+      const from = h.origin?.replace(/^https?:\/\//, ''); if (online ? h.origin && from !== h.host : !local(h.host) || h.origin && !local(from)) throw new Refuse(403, 'This app only answers its own pages.');
+      const p = r.url.split('?')[0]; out = p.startsWith('/api/') ? await api(r, p, online ? h['x-forwarded-for']?.split(',')[0].trim() || who : who) : r.method === 'GET' || r.method === 'HEAD' ? p === '/ride' ? { status: 302, headers: { location: '/ride/' }, body: '' } : await file(p) : null; out ||= json(404, { error: 'There is nothing at that address.' });
     } catch (e) { if (e instanceof Refuse) out = json(e.status, { error: e.message }); else if (e instanceof AiError) out = json(e.code === 'no_key' ? 503 : 502, { code: e.code, error: e.message }); else if (e instanceof SourceError) out = json(502, { code: e.code, error: e.message }); else { console.error(e); out = json(500, { error: 'Something went wrong on the server. Nothing was lost.' }); } }
-    return { ...out, headers: { ...SAFE, ...out.headers, ...(seen ? {} : { 'set-cookie': `who=${who}; Path=/; HttpOnly; SameSite=Strict; Max-Age=31536000` }) } };
+    return { ...out, headers: { ...SAFE, ...out.headers, ...(seen ? {} : { 'set-cookie': `who=${who}; Path=/; HttpOnly; SameSite=Strict;${online ? ' Secure;' : ''} Max-Age=31536000` }) } };
   };
 }

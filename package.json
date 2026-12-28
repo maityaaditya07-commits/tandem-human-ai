@@ -1,0 +1,1 @@
+{ "name": "tandem-human-ai", "private": true, "type": "module", "engines": { "node": "24.x" }, "scripts": { "build": "node build.mjs", "start": "node app/server.mjs" } }

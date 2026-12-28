@@ -1,4 +1,4 @@
-import { ROOMS } from '/rooms.js'; import { scene } from '/scenes.js'; import { makeWorld } from '/ride/js/world.js'; import { calm, stillButton, $, el, fill, api, say } from '/kit.js';
+import { ROOMS } from '/rooms.js'; import { scene } from '/scenes.js'; import { makeWorld } from '/ride/js/world.js'; import { calm, stillButton, $, el, fill, api, say, online } from '/kit.js';
 /* the street */
 $('#street').append(...ROOMS.map((r, i) => { const b = el('button', { type: 'button', className: `house ${i % 2 ? 'ai' : 'you'}` }, el('span', { className: 'roof', ariaHidden: 'true' }), el('span', { className: 'window', ariaHidden: 'true' }, scene(r.id)), el('strong', { textContent: r.name }), el('span', { textContent: r.line }), el('em', { textContent: r.open ? 'Open' : `Opens in stage ${r.stage}` })); b.dataset.room = r.id; b.onclick = () => { if (r.open) { b.style.viewTransitionName = 'room'; location.href = r.open; } else openDoor(r); }; const li = el('li', {}, b); li.style.setProperty('--i', i); return li; }));
 $('#ai').before(stillButton()); addEventListener('pageshow', () => document.querySelectorAll('.house').forEach(h => { h.style.viewTransitionName = ''; }));
@@ -15,12 +15,12 @@ async function notes() {
 }
 /* the ai connection */
 let ai = null; const names = { nvidia: 'Nvidia Nemotron', gemini: 'Google Gemini' };
-async function health() { const b = $('#ai'); try { ai = (await api('GET', '/api/health')).ai; b.textContent = ai.ready ? `AI key found: ${names[ai.provider]}` : 'Connect an AI'; b.dataset.ready = ai.ready; } catch (x) { b.textContent = 'Server not answering'; } }
+async function health() { const b = $('#ai'); try { ai = (await api('GET', '/api/health')).ai; b.textContent = ai.ready ? `AI key found: ${names[ai.provider]}` : online ? 'No AI connected' : 'Connect an AI'; b.dataset.ready = ai.ready; } catch (x) { b.textContent = 'Server not answering'; } }
 $('#ai').onclick = async () => {
   await health(); const out = el('p', { className: 'result', role: 'status' }), test = el('button', { type: 'button', className: 'main', textContent: 'Test it now' });
   test.onclick = async () => { test.disabled = true; out.textContent = 'Asking…'; out.dataset.ok = ''; try { const r = await api('POST', '/api/ai/check', {}); out.textContent = `It answered “${r.reply}” in ${(r.ms / 1000).toFixed(1)} seconds.`; out.dataset.ok = 'yes'; } catch (x) { out.textContent = x.message; out.dataset.ok = 'no'; } test.disabled = false; };
   const steps = el('ol', {}, ...['Get a free key at build.nvidia.com (or aistudio.google.com for Gemini).', 'Copy the file app/.env.example and name the copy .env', 'Paste the key after NVIDIA_API_KEY= and save.', 'Stop the server and start it again.'].map(t => el('li', { textContent: t })));
-  fill($('#link'), el('h2', { id: 'link-h', textContent: 'The AI connection' }), el('p', { textContent: ai?.ready ? `Using ${names[ai.provider]}, model ${ai.model}.` : 'No key yet. The key stays on your computer and is never sent to this page.' }), ai?.ready ? null : steps, ai?.ready ? test : null, out, el('button', { type: 'button', textContent: 'Close', onclick: () => $('#link').close() })); $('#link').showModal();
+  fill($('#link'), el('h2', { id: 'link-h', textContent: 'The AI connection' }), el('p', { textContent: ai?.ready ? `Using ${names[ai.provider]}, model ${ai.model}.` : online ? 'No AI is connected to this site yet. You can still use Tandem, Margin, Way Back, Round Table and Skill Garden. Your work is saved only in this browser.' : 'No key yet. The key stays on your computer and is never sent to this page.' }), ai?.ready || online ? null : steps, ai?.ready ? test : null, out, el('button', { type: 'button', textContent: 'Close', onclick: () => $('#link').close() })); $('#link').showModal();
 };
 /* the landscape */
 const world = makeWorld($('#world'), $('#riders')); let t = 0, last = 0, cam = 500, angle = 0.7, mx = 0;

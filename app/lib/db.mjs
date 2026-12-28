@@ -1,6 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 // Everything is tied to an owner, and every query asks for the owner.
-export const KEEP = 500; // the most pieces of work the street lists and the garden counts
+import { KEEP } from './keep.mjs';
 export function openDb(file) {
   const d = new DatabaseSync(file); d.exec(`PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS work (id TEXT PRIMARY KEY, owner TEXT NOT NULL, room TEXT NOT NULL, title TEXT NOT NULL, data TEXT NOT NULL, made INTEGER NOT NULL, changed INTEGER NOT NULL); CREATE INDEX IF NOT EXISTS work_owner ON work(owner, changed);`);
   const q = { list: d.prepare(`SELECT id, room, title, made, changed, json_extract(data, '$.kind')='note' AS note FROM work WHERE owner=? ORDER BY changed DESC, rowid DESC LIMIT ${KEEP}`), all: d.prepare(`SELECT id, room, title, data, made, changed FROM work WHERE owner=? AND room<>'garden' ORDER BY changed DESC, rowid DESC LIMIT ${KEEP + 1}`), garden: d.prepare(`SELECT id, data FROM work WHERE owner=? AND room='garden' AND json_extract(data, '$.kind')='garden' ORDER BY changed DESC, rowid DESC LIMIT 1`), get: d.prepare('SELECT id, room, title, data, made, changed FROM work WHERE id=? AND owner=?'), add: d.prepare('INSERT INTO work VALUES (?,?,?,?,?,?,?)'), put: d.prepare('UPDATE work SET title=?, data=?, changed=? WHERE id=? AND owner=?'), del: d.prepare('DELETE FROM work WHERE id=? AND owner=?') };

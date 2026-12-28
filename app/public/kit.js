@@ -1,5 +1,5 @@
 // Small pieces every room shares.
-import { ROOMS } from '/rooms.js';
+import { ROOMS } from '/rooms.js'; import { makeStore } from '/store.js';
 export const $ = q => document.querySelector(q);
 export function el(tag, props = {}, ...kids) {
   const { data, aria, ...rest } = props, e = Object.assign(document.createElement(tag), rest);
@@ -13,8 +13,11 @@ export function fill(box, ...kids) {
   box.replaceChildren(...kids.flat(Infinity).filter(k => k != null && k !== false));
   if (f) { const again = [...box.querySelectorAll('[data-f]')].find(x => x.dataset.f === f && !x.disabled); again?.focus({ preventScroll: true }); }
 }
+export const online = !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+const store = online ? makeStore(localStorage) : null;
 export async function api(method, url, body, opts = {}) {
-  let r; try { r = await fetch(url, { method, headers: body ? { 'content-type': 'application/json' } : {}, body: body && JSON.stringify(body), ...opts }); } catch { throw Error('The app’s server isn’t answering. Is it still running?'); }
+  if (store?.owns(url)) return store.call(method, url, body && JSON.parse(JSON.stringify(body)));
+  let r; try { r = await fetch(url, { method, headers: body ? { 'content-type': 'application/json' } : {}, body: body && JSON.stringify(body), ...opts }); } catch { throw Error(online ? 'This site isn’t answering. Check your internet connection.' : 'The app’s server isn’t answering. Is it still running?'); }
   if (r.status === 204) return null;
   const v = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(Error(v.error || 'That didn’t work.'), { code: v.code, status: r.status }); return v;
 }
@@ -37,7 +40,7 @@ export async function frame(id) {
   document.body.append(el('div', { id: 'live', className: 'sr', aria: { role: 'status' } }));
   try { const { ai } = await api('GET', '/api/health'); $('#ai').textContent = ai.ready ? NAMES[ai.provider] || ai.provider : 'No AI connected'; $('#ai').dataset.ready = ai.ready; return ai; } catch (e) { $('#ai').textContent = 'Server not answering'; return { ready: false, note: e.message }; }
 }
-export const noAi = (ai, still) => ai.ready ? null : el('p', { className: 'noai' }, el('b', { textContent: 'No AI is connected. ' }), still, ' ', el('a', { href: '/', textContent: 'Connect one from the street.' }));
+export const noAi = (ai, still) => ai.ready ? null : el('p', { className: 'noai' }, el('b', { textContent: 'No AI is connected. ' }), still, ' ', el('a', { href: '/', textContent: online ? 'Back to the street.' : 'Connect one from the street.' }));
 
 // Saves a room's work to the app's own database, half a second after the last change.
 export function keeper(room) {
