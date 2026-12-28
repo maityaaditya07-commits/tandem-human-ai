@@ -42,10 +42,11 @@ export function makeSources(doFetch = fetch, { timeout = 15000, keep = 40, conta
   const cache = new Map(), agent = `TandemRoom/1.0 (${contact || 'local student prototype'})`; let queue = Promise.resolve();
   async function ask(q) {
     const url = `${API}?${new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', generator: 'search', gsrlimit: '4', gsrsearch: q, prop: 'cirrusdoc|info', cdincludes: 'text', inprop: 'url' })}`;
-    for (let again = false; ; again = true) {
-      let r; try { r = await doFetch(url, { signal: AbortSignal.timeout(timeout), headers: { 'user-agent': agent } }); } catch { throw new SourceError(); }
-      if (r.status === 429) { const wait = Math.max(1, Math.ceil(Number(r.headers.get('retry-after')) || 10)); if (again || wait > 12) throw new SourceError(wait); await sleep(wait * 1000); continue; }
-      let v; try { v = r.ok && await r.json(); } catch { v = null; } if (!v || v.error) throw new SourceError();
+    let slips = 0; const slip = async why => { console.warn(`Wikipedia: ${why}`); if (slips++) throw new SourceError(); await sleep(800); }; // one dropped request isn't an outage
+    for (let again = false; ;) {
+      let r; try { r = await doFetch(url, { signal: AbortSignal.timeout(timeout), headers: { 'user-agent': agent } }); } catch (e) { await slip(e?.cause?.code || e?.name || 'no answer'); continue; }
+      if (r.status === 429) { const wait = Math.max(1, Math.ceil(Number(r.headers.get('retry-after')) || 10)); if (again || wait > 12) throw new SourceError(wait); await sleep(wait * 1000); again = true; continue; }
+      let v; try { v = r.ok && await r.json(); } catch { v = null; } if (!v || v.error) { await slip(v?.error?.code || `status ${r.status}`); continue; }
       return (v.query?.pages || []).sort((a, b) => a.index - b.index).map(p => ({ title: p.title, url: p.canonicalurl, text: p.cirrusdoc?.[0]?.source?.text })).filter(p => typeof p.text === 'string' && p.url?.startsWith(HOME));
     }
   }
